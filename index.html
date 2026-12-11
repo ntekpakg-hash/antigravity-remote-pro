@@ -29,6 +29,7 @@
     .btn-primary:hover { background:#E9EEF5; }
     .btn-secondary { background:var(--surface-2); color:var(--text); border:1px solid #262B3A; }
     .btn-secondary:hover { background:#191D28; }
+    .btn-soon { opacity:0.62; cursor:default; pointer-events:none; border-style:dashed; }
     .meta-note { font-size:13px; color:var(--muted); margin-top:4px; max-width:640px; }
     .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:34px; }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; }
@@ -46,7 +47,14 @@
       <div class="brand">
         <div class="logo-box">
           <svg viewBox="-100 -100 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs><linearGradient id="sg" x1="-85" y1="-85" x2="85" y2="88" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#F8FAFE"/><stop offset="34%" stop-color="#DAE0EB"/><stop offset="68%" stop-color="#A6AFC1"/><stop offset="100%" stop-color="#767F92"/></linearGradient></defs>
+            <defs>
+              <linearGradient id="sg" x1="-85" y1="-85" x2="85" y2="88" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F8FAFE"/>
+                <stop offset="34%" stop-color="#DAE0EB"/>
+                <stop offset="68%" stop-color="#A6AFC1"/>
+                <stop offset="100%" stop-color="#767F92"/>
+              </linearGradient>
+            </defs>
             <path d="M 0 -68 C 21 -68 31 -34 41 -2 C 50 26 61 44 68 52 C 73 58 63 67 54 61 C 40 50 28 26 18 11 C 10 -1 -10 -1 -18 11 C -28 26 -40 50 -54 61 C -63 67 -73 58 -68 52 C -61 44 -50 26 -41 -2 C -31 -34 -21 -68 0 -68 Z" fill="url(#sg)"/>
             <path d="M -25 41.1 A 36 36 0 0 1 25 41.1" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
             <path d="M -17.4 49.0 A 25 25 0 0 1 17.4 49.0" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
@@ -61,17 +69,29 @@
       </div>
       <button id="langToggle" class="lang-btn" type="button">العربية</button>
     </header>
+
     <main>
       <section class="hero">
         <div class="pill"><span class="dot"></span><span data-i18n="badge">Free Windows Companion • End-to-End AES-256-GCM Encrypted</span></div>
         <h1 data-i18n="title">Download Antigravity Remote Pro for Windows</h1>
-        <p class="lead" data-i18n="lead">Connect your Windows 10/11 PC to your phone in one second with zero port forwarding, ultra-smooth GPU screen streaming, privacy curtain, audio routing, and granular per-feature permissions.</p>
+        <p class="lead" data-i18n="lead">
+          Connect your Windows 10/11 PC to your phone in one second with zero port forwarding, ultra-smooth GPU screen streaming, privacy curtain, audio routing, and granular per-feature permissions.
+        </p>
+
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/ntekpakg-hash/antigravity-remote-pro/releases/latest/download/AntigravityRemotePro-Setup.exe"><span>⬇</span><span data-i18n="btnDirect">Download Standard Installer (.exe)</span></a>
-          <a class="btn btn-secondary" href="https://apps.microsoft.com/detail/9MWFCB8RWX1T" target="_blank" rel="noopener"><span data-i18n="btnStore">Get from Microsoft Store</span></a>
+          <a class="btn btn-primary" href="https://github.com/ntekpakg-hash/antigravity-remote-pro/releases/latest/download/AntigravityRemotePro-Setup.exe">
+            <span>⬇</span>
+            <span data-i18n="btnDirect">Download Standard Installer (.exe)</span>
+          </a>
+          <span class="btn btn-secondary btn-soon" aria-disabled="true">
+            <span data-i18n="btnStoreSoon">Microsoft Store (Coming Soon)</span>
+          </span>
         </div>
-        <p class="meta-note" data-i18n="meta">Windows 10 / 11 (64-bit) • Self-contained (no Node.js or admin rights required) • Works on all Windows editions including LTSC.</p>
+        <p class="meta-note" data-i18n="meta">
+          Windows 10 / 11 (64-bit) • Self-contained (no Node.js or admin rights required) • Works on all Windows editions including LTSC.
+        </p>
       </section>
+
       <section class="grid">
         <div class="card"><h3 data-i18n="f1t">1-Second Google & QR Pairing</h3><p data-i18n="f1d">Sign in with Google or scan the anti-glare live QR code from your phone. Zero static IPs or router configuration needed.</p></div>
         <div class="card"><h3 data-i18n="f2t">Hardware GPU Screen Streaming</h3><p data-i18n="f2d">Low-latency DXGI + hardware NVENC streaming with multi-monitor support, lock-screen viewing, and PC audio routing.</p></div>
@@ -81,6 +101,7 @@
         <div class="card"><h3 data-i18n="f6t">Quiet System Tray Mode</h3><p data-i18n="f6d">Runs silently in the Windows System Tray so your PC stays ready whenever you need it, with clean one-click exit.</p></div>
       </section>
     </main>
+
     <footer>
       <div data-i18n="copy">© 2026 ntekpakg. All rights reserved. Proprietary closed-source software.</div>
       <div class="legal-links">
@@ -90,11 +111,59 @@
       </div>
     </footer>
   </div>
+
   <script>
-    const T={en:{dir:'ltr',toggle:'العربية',brandSub:'Official Windows Companion • v1.0.0',badge:'Free Windows Companion • End-to-End AES-256-GCM Encrypted',title:'Download Antigravity Remote Pro for Windows',lead:'Connect your Windows 10/11 PC to your phone in one second with zero port forwarding, ultra-smooth GPU screen streaming, privacy curtain, audio routing, and granular per-feature permissions.',btnDirect:'Download Standard Installer (.exe)',btnStore:'Get from Microsoft Store',meta:'Windows 10 / 11 (64-bit) • Self-contained (no Node.js or admin rights required) • Works on all Windows editions including LTSC.',f1t:'1-Second Google & QR Pairing',f1d:'Sign in with Google or scan the anti-glare live QR code from your phone. Zero static IPs or router configuration needed.',f2t:'Hardware GPU Screen Streaming',f2d:'Low-latency DXGI + hardware NVENC streaming with multi-monitor support, lock-screen viewing, and PC audio routing.',f3t:'Granular Permission Controls',f3d:'Independently toggle screen stream, privacy curtain, audio, mouse/keyboard input, virtual gamepad, files, and power management.',f4t:'Zero Personal Data Collection',f4d:'All sessions stay strictly between your own devices with AES-256-GCM encryption and local settings storage.',f5t:'Adaptive Dark & Light Themes',f5d:'Deep OLED pitch-black Dark Mode and crisp Light Mode that sync automatically with your mobile app across 16 languages.',f6t:'Quiet System Tray Mode',f6d:'Runs silently in the Windows System Tray so your PC stays ready whenever you need it, with clean one-click exit.',copy:'© 2026 ntekpakg. All rights reserved. Proprietary closed-source software.',privacy:'Privacy Policy',terms:'Terms of Use',disclaimer:'Legal Disclaimer'},ar:{dir:'rtl',toggle:'English',brandSub:'التطبيق المرافق الرسمي لويندوز • الإصدار 1.0.0',badge:'تطبيق ويندوز مجاني • تشفير طرف لطرف AES-256-GCM',title:'تحميل Antigravity Remote Pro لنظام ويندوز',lead:'اربط كمبيوترك بهاتفك خلال ثانية واحدة بدون فتح منافذ أو IP ثابت، مع بث شاشة عالي الدقة، شاشة خصوصية، توجيه صوت الكمبيوتر، ولوحة صلاحيات تفصيلية.',btnDirect:'تحميل المثبّت المباشر (Standard .exe)',btnStore:'التحميل عبر Microsoft Store',meta:'ويندوز 10 و 11 (64-bit) • يعمل مباشرة بدون متطلبات مسبقة أو صلاحيات مسؤول • متوافق مع جميع النسخ حتى بدون متجر مايكروسوفت.',f1t:'ربط فوري خلال ثانية عبر Google أو QR',f1d:'سجّل الدخول بحساب Google أو امسح رمز QR المباشر من هاتفك بدون أي إعدادات شبكة أو راوتر معقدة.',f2t:'بث شاشة سلس بتسريع كرت الشاشة',f2d:'بث فائق الاستجابة مع دعم تعدد الشاشات، مشاهدة شاشة القفل، ونقل صوت الكمبيوتر مباشرة لهاتفك.',f3t:'لوحة صلاحيات تفصيلية بضغطة واحدة',f3d:'تحكم بشكل مستقل في بث الشاشة، شاشة الخصوصية، الصوت، الماوس والكيبورد، ذراع التحكم، الملفات، وإدارة الطاقة.',f4t:'لا نجمع بياناتك الشخصية إطلاقاً',f4d:'تبقى جميع الجلسات مشفّرة طرف لطرف (AES-256-GCM) حصراً بين أجهزتك الخاصة مع حفظ الإعدادات محلياً.',f5t:'مظهر داكن وفاتح يتناغم مع هاتفك',f5d:'وضع داكن عميق ومظهر فاتح أنيق يتبدلان تلقائياً مع تطبيق الهاتف مع دعم 16 لغة وتكبير نص ويندوز.',f6t:'عمل هادئ في شريط النظام',f6d:'يعمل بهدوء في خلفية شريط المهام ليبقى جهازك جاهزاً للاتصال في أي وقت مع إغلاق نظيف بضغطة.',copy:'© 2026 ntekpakg. جميع الحقوق محفوظة. برمجية مملوكة مغلقة المصدر.',privacy:'سياسة الخصوصية',terms:'شروط الاستخدام',disclaimer:'إخلاء المسؤولية'}};
-    let cur=(navigator.language||'').toLowerCase().startsWith('ar')?'ar':'en';
-    function applyLang(l){cur=l;const d=T[l];document.documentElement.lang=l;document.documentElement.dir=d.dir;document.getElementById('langToggle').textContent=d.toggle;document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.getAttribute('data-i18n');if(d[k])e.textContent=d[k];});}
-    document.getElementById('langToggle').addEventListener('click',()=>applyLang(cur==='en'?'ar':'en'));
+    const T = {
+      en: {
+        dir:'ltr', toggle:'العربية',
+        brandSub:'Official Windows Companion • v1.0.0',
+        badge:'Free Windows Companion • End-to-End AES-256-GCM Encrypted',
+        title:'Download Antigravity Remote Pro for Windows',
+        lead:'Connect your Windows 10/11 PC to your phone in one second with zero port forwarding, ultra-smooth GPU screen streaming, privacy curtain, audio routing, and granular per-feature permissions.',
+        btnDirect:'Download Standard Installer (.exe)',
+        btnStoreSoon:'Microsoft Store (Coming Soon)',
+        meta:'Windows 10 / 11 (64-bit) • Self-contained (no Node.js or admin rights required) • Works on all Windows editions including LTSC.',
+        f1t:'1-Second Google & QR Pairing', f1d:'Sign in with Google or scan the anti-glare live QR code from your phone. Zero static IPs or router configuration needed.',
+        f2t:'Hardware GPU Screen Streaming', f2d:'Low-latency DXGI + hardware NVENC streaming with multi-monitor support, lock-screen viewing, and PC audio routing.',
+        f3t:'Granular Permission Controls', f3d:'Independently toggle screen stream, privacy curtain, audio, mouse/keyboard input, virtual gamepad, files, and power management.',
+        f4t:'Zero Personal Data Collection', f4d:'All sessions stay strictly between your own devices with AES-256-GCM encryption and local settings storage.',
+        f5t:'Adaptive Dark & Light Themes', f5d:'Deep OLED pitch-black Dark Mode and crisp Light Mode that sync automatically with your mobile app across 16 languages.',
+        f6t:'Quiet System Tray Mode', f6d:'Runs silently in the Windows System Tray so your PC stays ready whenever you need it, with clean one-click exit.',
+        copy:'© 2026 ntekpakg. All rights reserved. Proprietary closed-source software.',
+        privacy:'Privacy Policy', terms:'Terms of Use', disclaimer:'Legal Disclaimer'
+      },
+      ar: {
+        dir:'rtl', toggle:'English',
+        brandSub:'التطبيق المرافق الرسمي لويندوز • الإصدار 1.0.0',
+        badge:'تطبيق ويندوز مجاني • تشفير طرف لطرف AES-256-GCM',
+        title:'تحميل Antigravity Remote Pro لنظام ويندوز',
+        lead:'اربط كمبيوترك بهاتفك خلال ثانية واحدة بدون فتح منافذ أو IP ثابت، مع بث شاشة عالي الدقة، شاشة خصوصية، توجيه صوت الكمبيوتر، ولوحة صلاحيات تفصيلية.',
+        btnDirect:'تحميل المثبّت المباشر (Standard .exe)',
+        btnStoreSoon:'Microsoft Store (قريباً — قيد المراجعة)',
+        meta:'ويندوز 10 و 11 (64-bit) • يعمل مباشرة بدون متطلبات مسبقة أو صلاحيات مسؤول • متوافق مع جميع النسخ حتى بدون متجر مايكروسوفت.',
+        f1t:'ربط فوري خلال ثانية عبر Google أو QR', f1d:'سجّل الدخول بحساب Google أو امسح رمز QR المباشر من هاتفك بدون أي إعدادات شبكة أو راوتر معقدة.',
+        f2t:'بث شاشة سلس بتسريع كرت الشاشة', f2d:'بث فائق الاستجابة مع دعم تعدد الشاشات، مشاهدة شاشة القفل، ونقل صوت الكمبيوتر مباشرة لهاتفك.',
+        f3t:'لوحة صلاحيات تفصيلية بضغطة واحدة', f3d:'تحكم بشكل مستقل في بث الشاشة، شاشة الخصوصية، الصوت، الماوس والكيبورد، ذراع التحكم، الملفات، وإدارة الطاقة.',
+        f4t:'لا نجمع بياناتك الشخصية إطلاقاً', f4d:'تبقى جميع الجلسات مشفّرة طرف لطرف (AES-256-GCM) حصراً بين أجهزتك الخاصة مع حفظ الإعدادات محلياً.',
+        f5t:'مظهر داكن وفاتح يتناغم مع هاتفك', f5d:'وضع داكن عميق ومظهر فاتح أنيق يتبدلان تلقائياً مع تطبيق الهاتف مع دعم 16 لغة وتكبير نص ويندوز.',
+        f6t:'عمل هادئ في شريط النظام', f6d:'يعمل بهدوء في خلفية شريط المهام ليبقى جهازك جاهزاً للاتصال في أي وقت مع إغلاق نظيف بضغطة.',
+        copy:'© 2026 ntekpakg. جميع الحقوق محفوظة. برمجية مملوكة مغلقة المصدر.',
+        privacy:'سياسة الخصوصية', terms:'شروط الاستخدام', disclaimer:'إخلاء المسؤولية'
+      }
+    };
+    let cur = (navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en';
+    function applyLang(lang) {
+      cur = lang;
+      const d = T[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = d.dir;
+      document.getElementById('langToggle').textContent = d.toggle;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (d[k]) el.textContent = d[k];
+      });
+    }
+    document.getElementById('langToggle').addEventListener('click', () => applyLang(cur === 'en' ? 'ar' : 'en'));
     applyLang(cur);
   </script>
 </body>
