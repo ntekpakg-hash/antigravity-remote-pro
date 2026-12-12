@@ -20,67 +20,70 @@
 <body>
   <div class="wrap">
     <h1>سياسة الخصوصية ومعالجة البيانات — Privacy Policy &amp; Data Governance Notice</h1>
-    <div class="nav"><a href="index.html">الرئيسية (Home)</a> • <a href="terms-of-use.html">شروط الاستخدام (Terms of Use)</a> • <a href="legal-disclaimer.html">إخلاء المسؤولية (Legal Disclaimer)</a></div>
-    <pre class="doc">سياسة الخصوصية وحوكمة البيانات — الإصدار 1.2 (تاريخ النفاذ: 11 ديسمبر 2026)
+    <div class="nav"><a href="terms-of-use.html">شروط الاستخدام (Terms of Use)</a> • <a href="legal-disclaimer.html">إخلاء المسؤولية (Legal Disclaimer)</a></div>
+    <pre class="doc">سياسة الخصوصية وحوكمة البيانات — الإصدار 1.3 (تاريخ النفاذ: 12 ديسمبر 2026)
 
 البند 1 — الإطار التنظيمي والمبادئ الحاكمة
-1.1 أُعدّت هذه السياسة امتثالاً لمبادئ الشفافية وتقليل جمع البيانات (Data Minimization) والخصوصية بالتصميم والافتراض (Privacy by Design and by Default) المقررة في اللائحة العامة الأوروبية لحماية البيانات (GDPR, Regulation (EU) 2016/679, Articles 5, 13 &amp; 25)، وقانون خصوصية المستهلك في كاليفورنيا المعدّل (CCPA/CPRA, Cal. Civ. Code § 1798.100 et seq.)، وقوانين حماية البيانات الشخصية الإقليمية والدولية، وسياسات Google Play وMicrosoft Store.
+1.1 أُعدّت هذه السياسة امتثالاً لمبادئ الشفافية وتقليل جمع البيانات (Data Minimization) والخصوصية بالتصميم والافتراض (Privacy by Design and by Default) المقررة في اللائحة العامة الأوروبية لحماية البيانات (GDPR, Regulation (EU) 2016/679, Articles 5, 13 &amp; 25)، وقانون خصوصية المستهلك في كاليفورنيا المعدّل (CCPA/CPRA, Cal. Civ. Code § 1798.100 et seq.)، وقوانين حماية البيانات الشخصية الإقليمية والدولية، وسياسة بيانات المستخدمين لمتجر Google Play.
 
-البند 2 — تصنيف البيانات غير المجمّعة (انعدام صفة المتحكّم بالبيانات الشخصية)
-2.1 لا يقوم الناشر بتشغيل أي خوادم مركزية لجمع أو تخزين أو فهرسة أو تحليل أو بيع أو مشاركة البيانات الشخصية للمستخدمين (No Sale / No Sharing under CCPA § 1798.115 &amp; § 1798.140).
-2.2 لا يجمع الناشر ولا يصل إلى أي من فئات البيانات التالية: محتوى الشاشات، البث المرئي أو الصوتي، الملفات والمجلدات، نصوص الحافظة، إدخالات لوحة المفاتيح والفأرة، المحادثات، جهات الاتصال، الموقع الجغرافي الدقيق، أو المعرّفات الإعلانية.
+البند 2 — تصنيف البيانات غير المجمّعة (انعدام قواعد بيانات المستخدمين)
+2.1 لا يقوم الناشر بتشغيل أي قواعد بيانات مستخدمين أو خوادم مركزية لتخزين أو فهرسة أو تحليل أو بيع أو مشاركة البيانات الشخصية للمستخدمين (No Sale / No Sharing under CCPA § 1798.115 &amp; § 1798.140).
+2.2 لا يجمع الناشر ولا يصل إلى أي من فئات البيانات التالية: محتوى الشاشات، البث المرئي أو الصوتي، الملفات والمجلدات، نصوص الحافظة، إدخالات لوحة المفاتيح والفأرة، المحادثات، بطاقات الدفع، جهات الاتصال، الموقع الجغرافي الدقيق، أو المعرّفات الإعلانية.
 
-البند 3 — المعالجة المحلية والتشفير الطرفي (Article 32 Security of Processing)
-3.1 تتماشى البنية التقنية للبرمجية مع معايير أمن المعالجة (GDPR Art. 32) عبر استخدام تشفير طرف لطرف من نوع AES-256-GCM بين أجهزة المستخدم مباشرةً، مع حفظ مفاتيح التشفير حصراً في التخزين المشفّر عتادياً داخل جهاز المستخدم (Android Keystore / EncryptedSharedPreferences) وفي ملفات محمية محلياً على نظام Windows (%LOCALAPPDATA%\AntigravityRemotePro\data). لا يمتلك الناشر أي مفتاح فك تشفير أو قدرة تقنية على الاطلاع على الجلسات.
+البند 3 — المعالجة المحلية والتشفير الطرفي المتقدم (Article 32 Security of Processing)
+3.1 تتماشى البنية التقنية للبرمجية مع أعلى معايير أمن المعالجة (GDPR Art. 32) عبر استخدام تشفير طرف لطرف من نوع AES-256-GCM مع مفاتيح جلسة مؤقتة لكل اتصال بتبادل مفاتيح Ephemeral ECDH P-256 + HKDF-SHA256 (السرية التقدمية Forward Secrecy)، ومصادقة اتجاهية (AAD) وحماية صارمة ضد إعادة الإرسال (Anti-Replay) على كل من قنوات التحكم WebSocket وقنوات البث GPU، مع رموز وصول مؤقتة مقيّدة بملف واحد فقط لعرض وتنزيل الملفات. تُحفظ المفاتيح حصراً في التخزين المشفّر عتادياً داخل جهاز المستخدم (Android Keystore / EncryptedSharedPreferences) وفي ملفات محمية محلياً على Windows. لا يمتلك الناشر أي مفتاح فك تشفير أو قدرة تقنية على الاطلاع على الجلسات.
 
-البند 4 — بيانات التشخيص التقني المجهولة عبر المتاجر فقط
-4.1 تنحصر البيانات التقنية المحدودة التي قد يتاح للناشر الاطلاع عليها في تقارير الأعطال والتوقف غير المتوقع المجهولة والمجمّعة الصادرة تلقائياً عبر Google Play Console أو Microsoft Partner Center وفق إعدادات جهاز المستخدم، وذلك حصراً لإصلاح الأعطال البرمجية وضمان استقرار التطبيق وأمنه.
+البند 4 — التحقق الطرفي عديم الحالة للاشتراكات والتحديثات الأمنية (Cloudflare Workers)
+4.1 لمنع التلاعب بالاشتراكات وفرض التحديثات الأمنية الإلزامية، يرسل تطبيق الهاتف — عبر اتصال HTTPS/TLS مشفّر — بيانات تقنية دنيا غير محتوائية إلى وظيفة طرفية عديمة الحالة (Stateless Edge Function) مستضافة على Cloudflare Workers، وتشمل حصراً: (أ) رمز شراء Google Play ومعرّف المنتج، (ب) رمز مصادقة Google مؤقت للتحقق الفوري وحساب بصمة تشفيرية أحادية الاتجاه (SHA-256) للحساب، و(ج) التحقق من سياسة الإصدار الأمني الأدنى الموقّعة تشفيرياً (ECDSA P-256).
+4.2 انعدام التخزين الدائم: تعمل هذه الوظيفة الطرفية بالكامل في الذاكرة المؤقتة (Ephemeral In-Memory Processing) ولا تحتوي على أي قاعدة بيانات أو تخزين KV أو سجلات دائمة لعناوين البريد الإلكتروني أو الفواتير أو بيانات الدفع أو الملفات؛ وتُعالج كافة المدفوعات حصراً لدى Google Play / Google LLC.
+4.3 تنحصر البيانات التشخيصية الأخرى التي قد يطّلع عليها الناشر في تقارير الأعطال المجهولة والمجمّعة (Anonymized Crash Logs &amp; ANR Diagnostics) الصادرة تلقائياً عبر Google Play Console / Android Vitals وفق إعدادات جهاز المستخدم استناداً إلى المصلحة المشروعة (GDPR Art. 6(1)(f)) لتحسين الاستقرار والأمان.
 
 البند 5 — الامتثال لسياسة بيانات واجهات برمجة Google (Limited Use Requirements)
 5.1 يلتزم التطبيق التزاماً تاماً بمتطلبات الاستخدام المحدود في سياسة بيانات مستخدمي خدمات واجهة برمجة تطبيقات Google (Google API Services User Data Policy — Limited Use Requirements).
 5.2 في حال اختيار المستخدم المصادقة عبر Google OAuth 2.0 (PKCE) لتسهيل ربط أجهزته:
 (أ) تقتصر الصلاحيات المطلوبة على نطاقات غير حساسة فقط: الهوية الأساسية (openid, email, profile) ومجلد إعدادات التطبيق المخفي والمعزول (drive.appdata) لتخزين سجل ربط أجهزة المستخدم المشفّر.
 (ب) لا يطلب التطبيق ولا يستخدم أي نطاق للوصول إلى رسائل Gmail أو قراءتها أو إرسالها أو الوصول إلى ملفات Google Drive الشخصية للمستخدم.
-(ج) تتم جميع عمليات المصادقة والتخزين مباشرةً لدى Google LLC بصفتها جهة مستقلة خاضعة لسياسة خصوصية Google، ولا يتلقى الناشر كلمات المرور أو رموز الدخول أو نسخة من ملفات الإعدادات.
+(ج) تتم جميع عمليات المصادقة والتخزين مباشرةً لدى Google LLC بصفتها جهة مستقلة خاضعة لسياسة خصوصية Google، ولا يحتفظ الناشر بكلمات المرور أو رموز الدخول أو نسخة من ملفات الإعدادات.
 
 البند 6 — طبقة الإشارة والنقل الشبكي
-6.1 عند الاتصال خارج الشبكة المحلية، تُستخدم قنوات نقل مشفّرة بـ HTTPS/WSS (TLS) وتشفير طرف لطرف من نوع AES-256-GCM لجلسات التحكم والبث الصوتي والمرئي وإشارات الاكتشاف. تخضع تنزيلات الملفات ووسائط العرض لتشفير النقل TLS مع رموز وصول مؤقتة مقيّدة بالملف والجلسة، ولا يحتفظ الناشر بأي نسخة منها.
+6.1 عند الاتصال خارج الشبكة المحلية، تُستخدم قنوات نقل مشفّرة بـ HTTPS/WSS (TLS) وتشفير طرف لطرف من نوع AES-256-GCM بمفاتيح جلسة مؤقتة لجلسات التحكم والبث الصوتي والمرئي وإشارات الاكتشاف. تخضع تنزيلات الملفات ووسائط العرض لتشفير النقل TLS وترويسات تفويض مؤقتة مقيّدة بملف واحد فقط، ولا يحتفظ الناشر بأي نسخة منها.
 
 البند 7 — الأذونات على الجهاز، الاحتفاظ بالبيانات، وحقوق أصحاب البيانات
 7.1 تُفعّل الأذونات (الشبكة، الإشعارات، الميكروفون حصراً عند بدء المستخدم تسجيلاً صوتياً، والكاميرا اختيارياً حصراً لمسح رمز QR لربط الكمبيوتر محلياً دون تسجيل أو رفع) على الجهاز فقط لتنفيذ طلب المستخدم المباشر.
-7.2 عملاً بحقوق المسح وسحب الموافقة (GDPR Art. 7(3) &amp; Art. 17)، يترتب على إلغاء تثبيت التطبيق وسحب صلاحية الوصول من (myaccount.google.com/permissions) محو كافة بيانات الإعدادات والربط بصورة فورية ونهائية.
-7.3 لا يستهدف التطبيق القاصرين دون السن القانونية المقررة في COPPA وGDPR Art. 8. للاستفسارات: ntekpakg@gmail.com.</pre>
+7.2 عملاً بحقوق المسح وسحب الموافقة (GDPR Art. 7(3) &amp; Art. 17 Right to Erasure)، ونظراً لعدم وجود قواعد بيانات مستخدمين لدى الناشر، يترتب على إلغاء تثبيت التطبيق وسحب صلاحية الوصول من صفحة أمان حساب Google (myaccount.google.com/permissions) محو كافة بيانات الإعدادات والربط بصورة فورية ونهائية.
+7.3 لا يستهدف التطبيق القاصرين دون السن القانونية المقررة في قانون حماية خصوصية الأطفال على الإنترنت (COPPA, 15 U.S.C. § 6501 et seq.) والمادة 8 من لائحة GDPR. للاستفسارات المتعلقة بالخصوصية، يُرجى التواصل عبر البريد الإلكتروني الرسمي للناشر المدرج في صفحة التطبيق على متجر Google Play.</pre>
     <div class="en">
-      <pre class="doc">PRIVACY POLICY AND DATA GOVERNANCE NOTICE — Version 1.2 (Effective Date: December 11, 2026)
-Publisher: ntekpakg | Contact: ntekpakg@gmail.com
+      <pre class="doc">PRIVACY POLICY AND DATA GOVERNANCE NOTICE — Version 1.3 (Effective Date: December 12, 2026)
 
 SECTION 1 — REGULATORY ALIGNMENT AND PRINCIPLES
-1.1 This Privacy Policy is structured in alignment with Data Minimization and Privacy by Design and by Default under the EU General Data Protection Regulation (GDPR, Regulation (EU) 2016/679, Articles 5, 13 &amp; 25), the California Consumer Privacy Act as amended by the CPRA (Cal. Civ. Code § 1798.100 et seq.), Microsoft Store Policies, and Google Play User Data Policies.
+1.1 This Privacy Policy is structured in alignment with Data Minimization and Privacy by Design and by Default under the EU General Data Protection Regulation (GDPR, Regulation (EU) 2016/679, Articles 5, 13 &amp; 25), the California Consumer Privacy Act as amended by the CPRA (Cal. Civ. Code § 1798.100 et seq.), equivalent international privacy statutes, and Google Play User Data Policies.
 
-SECTION 2 — ZERO PERSONAL DATA COLLECTION BY PUBLISHER
-2.1 Publisher operates no centralized user-data collection servers and does not collect, store, profile, sell, or share personal information (no "sale" or "sharing" within the meaning of Cal. Civ. Code §§ 1798.115 &amp; 1798.140).
-2.2 Publisher does not collect or access screen content, video or audio streams, user files, clipboard contents, keyboard/mouse input, chat transcripts, contacts, precise geolocation, or advertising identifiers.
+SECTION 2 — NO USER DATABASES OR CONTENT COLLECTION
+2.1 Publisher operates no user databases and does not store, profile, sell, or share personal information (no "sale" or "sharing" within the meaning of Cal. Civ. Code §§ 1798.115 &amp; 1798.140).
+2.2 Publisher does not collect or access screen content, video or audio streams, user files, clipboard contents, keyboard/mouse input, chat transcripts, payment cards, contacts, precise geolocation, or advertising identifiers.
 
-SECTION 3 — ON-DEVICE PROCESSING AND ENCRYPTION (GDPR ART. 32)
-3.1 Consistent with GDPR Article 32 security standards, all user sessions operate via AES-256-GCM End-to-End Encryption directly between user-controlled devices. Encryption keys are retained locally in hardware-backed Android storage (Android Keystore / EncryptedSharedPreferences) and OS-protected Windows files (%LOCALAPPDATA%\AntigravityRemotePro\data). Publisher holds no decryption keys and cannot access session content.
+SECTION 3 — ON-DEVICE PROCESSING AND EPHEMERAL ECDH ENCRYPTION (GDPR ART. 32)
+3.1 Consistent with GDPR Article 32 security standards, user sessions operate via AES-256-GCM End-to-End Encryption upgraded per connection with Ephemeral ECDH P-256 + HKDF-SHA256 forward-secret session keys, direction-bound Authenticated Associated Data (AAD), and monotonic/sliding-window anti-replay protection across both WebSocket control and GPU streaming channels, alongside single-file scoped temporary media tokens. Keys remain locally in hardware-backed Android storage (Android Keystore / EncryptedSharedPreferences) and OS-protected Windows files. Publisher holds no decryption keys and cannot access session content.
 
-SECTION 4 — ANONYMIZED CRASH DIAGNOSTICS VIA PLATFORM STORES ONLY
-4.1 The sole diagnostic data Publisher may view consists of standard anonymized, aggregated crash diagnostics automatically furnished through Google Play Console / Android Vitals or Microsoft Partner Center pursuant to user OS settings, processed exclusively under legitimate interest (GDPR Art. 6(1)(f)) to fix defects and maintain software stability.
+SECTION 4 — STATELESS EDGE SUBSCRIPTION &amp; UPDATE-POLICY VERIFICATION (CLOUDFLARE WORKERS)
+4.1 To prevent subscription tampering and enforce mandatory security updates, the mobile app transmits strictly minimal, non-content verification data over HTTPS/TLS to a stateless edge function hosted on Cloudflare Workers: (a) Google Play purchase token and product SKU, (b) a temporary Google OAuth token strictly to validate ownership and derive a one-way SHA-256 account hash, and (c) requests for the cryptographically signed (ECDSA P-256) minimum security version policy.
+4.2 Zero Persistent Storage: This edge verification service operates exclusively ephemerally in volatile memory with NO database, NO KV/disk persistence, and NO retention of email addresses, payment details, receipts, files, or remote activity. All billing and payment instruments are processed exclusively by Google Play / Google LLC.
+4.3 The sole additional diagnostic data Publisher may view consists of standard anonymized, aggregated crash and ANR diagnostics automatically furnished through Google Play Console / Android Vitals pursuant to user device settings under legitimate interest (GDPR Art. 6(1)(f)) to maintain stability and security.
 
 SECTION 5 — GOOGLE API SERVICES USER DATA POLICY (LIMITED USE)
 5.1 Use and transfer of information received from Google APIs adheres strictly to the Google API Services User Data Policy, including the Limited Use requirements.
-5.2 Where End User elects Sign in with Google via OAuth 2.0 (PKCE):
+5.2 Where End User elects optional Sign in with Google via OAuth 2.0 (PKCE):
 (a) Requested scopes are restricted exclusively to non-sensitive scopes: basic identity (openid, email, profile) and Google's isolated hidden app-config folder (drive.appdata) strictly for encrypted device-pairing records.
 (b) The Software requests zero Gmail scopes and never accesses, reads, or sends Gmail messages, nor accesses any personal Google Drive files.
-(c) All authentication and storage occur directly with Google LLC under Google's Privacy Policy; Publisher never receives passwords, tokens, or Drive files.
+(c) All authentication and storage occur directly with Google LLC as an independent data controller under Google's own Privacy Policy; Publisher never retains passwords, refresh tokens, or Drive files.
 
 SECTION 6 — ENCRYPTED SIGNALING AND TRANSPORT
-6.1 Remote connectivity outside local Wi-Fi uses TLS-encrypted HTTPS/WSS transport with AES-256-GCM end-to-end encryption. Remote file downloads and media streams are protected in transit via TLS with short-lived scoped tokens; Publisher never stores or accesses file contents.
+6.1 Remote connectivity outside local Wi-Fi uses TLS-encrypted HTTPS/WSS transport with ephemeral AES-256-GCM end-to-end encryption for control sessions, live streams, and encrypted discovery signaling. Remote file downloads and media streams use TLS with short-lived single-file scoped authorization tokens; Publisher never stores or accesses file contents.
 
 SECTION 7 — DEVICE PERMISSIONS, ERASURE, AND CHILDREN'S PRIVACY
 7.1 Device permissions (Network, Notifications, optional Microphone strictly upon user-initiated voice recording, and optional Camera strictly on-device for scanning PC QR linking codes without recording or upload) execute solely on-device.
-7.2 Consistent with GDPR Articles 7(3) and 17 (Right to Erasure), because Publisher stores no user databases, uninstalling the Software and revoking access at myaccount.google.com/permissions permanently deletes all configuration data.
-7.3 The Software is not directed to minors below statutory consent thresholds under COPPA (15 U.S.C. § 6501 et seq.) or GDPR Article 8. Privacy inquiries: ntekpakg@gmail.com.</pre>
+7.2 Consistent with GDPR Articles 7(3) and 17 (Right to Erasure), because Publisher maintains no user databases, uninstalling the Software and revoking access at myaccount.google.com/permissions permanently deletes all configuration data.
+7.3 The Software is not directed to minors below statutory consent thresholds under COPPA (15 U.S.C. § 6501 et seq.) or GDPR Article 8. Privacy inquiries may be directed to the publisher contact email published on Google Play.</pre>
     </div>
   </div>
 </body>
